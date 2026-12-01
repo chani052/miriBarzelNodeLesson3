@@ -8,6 +8,15 @@ function asyncHandler(handler) {
     Promise.resolve().then(() => handler(req, res, next)).catch(next);
   };
 }
+const logRequest = (req, res, next) => {
+   console.log({
+    method: req.method,
+    url: req.originalUrl,
+    receivedAt: new Date().toISOString()
+   });
+   next();
+};
+router.use(logRequest);
 
 router.get('/', asyncHandler(async (req, res) => {
     const category =
